@@ -1,5 +1,5 @@
 === Leergo: Pfand & Bottle Deposit for WooCommerce ===
-Contributors: hollaby
+Contributors: hollabydev
 Tags: pfand, bottle deposit, deposit return scheme, statiegeld, woocommerce
 Requires at least: 7.0
 Tested up to: 7.1
@@ -40,7 +40,7 @@ Each screen of the plugin has a "Help and documentation" link. An optional "Comp
 
 = Leergo Pro =
 
-Leergo Pro is for stores with many drinks: it sets the containers of a whole catalogue in one go and checks every order. It is sold on https://hollaby.com/leergo/ with e-mail support.
+Leergo Pro is for stores with many drinks: it sets the containers of a whole catalogue in one go and checks every order. It will be sold on https://hollaby.com/leergo/ with e-mail support.
 
 * Containers set in bulk by category, tag or SKU prefix, in plain words (cans, crates), with the pack size read in each title (6 for "6 x 0.33 l")
 * New products of a category take its answer automatically

@@ -4,6 +4,44 @@ The legal deposit on cans and bottles in the cart, checkout, orders and e-mails,
 
 This is the free edition of [Leergo](https://hollaby.com/leergo/), the WooCommerce plugin by [Hollaby](https://hollaby.com/), exactly as it is packaged for each release.
 
+[Auf Deutsch](#auf-deutsch) · [In het Nederlands](#in-het-nederlands) · [På svenska](#på-svenska)
+
+## Auf Deutsch
+
+Die kostenlose Ausgabe von Leergo bringt das gesetzliche Pfand auf Dosen und Flaschen in Ihren WooCommerce-Shop: neben dem Preis, als eigene Zeile im Warenkorb, an der Kasse (klassisch und Block), in der Bestellung und in den E-Mails, mit der Umsatzsteuer, wie jedes Land sie darauf erhebt. Rabattcodes mindern das Pfand nie.
+
+Sie legen einmal pro Produkt den Behälter fest (Dose, Einwegflasche, Mehrwegflasche, Kasten), Leergo nimmt den Betrag aus den amtlichen Regeln des Landes. Leergo kennt die Pfandsysteme von 18 Ländern, darunter Deutschland, Österreich und die Niederlande. Die Verwaltung ist auf Deutsch und Englisch.
+
+* [Pfandbeträge nach Land](https://hollaby.com/leergo/de/pfand-betraege/)
+* [Pfand im Onlineshop richtig ausweisen](https://hollaby.com/leergo/de/pfand-onlineshop-ausweisen/)
+* [Pfand in Deutschland](https://hollaby.com/leergo/de/pfand-deutschland/)
+* [Pfand in Österreich im Onlineshop](https://hollaby.com/leergo/de/pfand-oesterreich-onlineshop/)
+* [Hilfe](https://hollaby.com/leergo/de/help/)
+
+Fragen: leergo@hollaby.com, wir antworten auf Deutsch.
+
+## In het Nederlands
+
+De gratis versie van Leergo zet het wettelijke statiegeld op blikjes en flessen in je WooCommerce-winkel: naast de prijs, als eigen regel in de winkelwagen, bij het afrekenen (klassiek en blok), in de bestelling en in de e-mails, met de btw zoals elk land die rekent. Kortingscodes verlagen het statiegeld nooit.
+
+Je kiest per product één keer de verpakking, Leergo haalt het bedrag uit de officiële regels van het land. Het beheer is in het Engels en het Duits.
+
+* [Statiegeldbedragen per land](https://hollaby.com/leergo/nl/statiegeld-bedragen/)
+* [Statiegeld in je webshop](https://hollaby.com/leergo/nl/statiegeld-webshop/)
+* [Hulp](https://hollaby.com/leergo/nl/help/)
+
+Vragen: leergo@hollaby.com.
+
+## På svenska
+
+Gratisversionen av Leergo lägger till den lagstadgade panten på burkar och flaskor i din WooCommerce-butik: bredvid priset, som en egen rad i varukorgen, i kassan, i ordern och i e-postmeddelandena, med den moms som varje land tar ut. Rabattkoder sänker aldrig panten.
+
+Du väljer förpackningen en gång per produkt, och Leergo hämtar beloppet ur landets officiella regler. Den svenska panten kräver en butik med kronor som valuta. Administrationen är på engelska och tyska.
+
+* [Pantbelopp per land](https://hollaby.com/leergo/sv/pant-belopp/)
+
+Frågor: leergo@hollaby.com.
+
 ## What it does
 
 Selling drinks in Germany, Austria, the Netherlands or another country with a deposit return scheme? The law sets the deposit on every can and bottle, and how it is taxed. Leergo adds it to your WooCommerce store.

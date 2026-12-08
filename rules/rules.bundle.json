@@ -1,0 +1,3341 @@
+{
+  "format": 1,
+  "rulesFormat": 1,
+  "obligation": "consigne",
+  "sourceHash": "3aa953f9df97e574b42b8d745f4e3128089887bc130896f128850b213c89813c",
+  "rules": [
+    {
+      "id": "at-pfand-einweg",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "AT",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2025-01-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "at-einweg"
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "attribute": "exempt",
+            "values": [
+              true
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.25",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "at-einweg"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "de": "Pfand",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "pfand-badge"
+      },
+      "invoice": {
+        "textRef": "pfand-ligne-0-prozent"
+      },
+      "export": {
+        "field": "pfand_at"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2023_II_283/BGBLA_2023_II_283.html",
+        "verifiedOn": "2026-11-29",
+        "extraSources": [
+          "https://www.usp.gv.at/aktuelles/newsliste/einwegpfand-in-oesterreich-.html",
+          "https://www.wko.at/noe/e-commerce/e-commerce-rechtsfrage-10",
+          "https://findok.bmf.gv.at/findok/resources/pdf/1eb7ad5c-3fcc-434a-902c-e59c52daebd2/84008.1.1.pdf",
+          "https://www.bmf.gv.at/rechtsnews/steuern-rechtsnews/aktuelle-infos-und-erlaesse/fachinformationen---umsatzsteuer/handling-fee---einwegpfandsystem.html",
+          "https://www.wko.at/sbg/news/sind-pfandbetraege-umsatzsteuerpflichtig-"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "la consigne AT vaut pour les emballages mis en circulation en Autriche (WKO)"
+        },
+        "amountSource": "law",
+        "discountApplicable": false,
+        "unitPriceIncluded": false,
+        "display": {
+          "returnInfo": true,
+          "typeMention": {
+            "text": "EINWEG",
+            "size": "lisible"
+          }
+        },
+        "exportDeclaration": "ewp_mensuelle"
+      }
+    },
+    {
+      "id": "de-pfand-einweg",
+      "version": 2,
+      "obligation": "consigne",
+      "jurisdiction": "DE",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2003-01-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "de-einweg"
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "attribute": "exempt",
+            "values": [
+              true
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.25",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "de-einweg"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "follow_product",
+        "label": {
+          "de": "Pfand (Einweg)",
+          "en": "Deposit (single-use)",
+          "fr": "Consigne (usage unique)"
+        },
+        "currencyPolicy": "convert_round_up",
+        "amountIncludesTax": true,
+        "vatRates": [
+          {
+            "from": "2007-01-01",
+            "to": null,
+            "standard": "19",
+            "reduced": "7"
+          }
+        ]
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "pfand-badge"
+      },
+      "invoice": {
+        "textRef": "pfand-ligne"
+      },
+      "export": {
+        "field": "pfand_einweg"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://www.gesetze-im-internet.de/verpackdg/__46.html",
+        "verifiedOn": "2026-11-29",
+        "extraSources": [
+          "https://www.gesetze-im-internet.de/verpackdg/__47.html",
+          "https://www.gesetze-im-internet.de/pangv_2022/__7.html",
+          "https://www.bundesfinanzministerium.de/Web/DE/Themen/Steuern/Steuerarten/Umsatzsteuer/Umsatzsteuer_Anwendungserlass/umsatzsteuer_anwendungserlass.html",
+          "https://billedok.de/ratgeber/pfand-umsatzsteuer"
+        ],
+        "replaces": {
+          "version": 1,
+          "reason": "2026-08-12 : VerpackG par. 31-32 remplace par VerpackDG par. 46-47, montant et perimetre inchanges ; TVA tranchee le 2026-11-29 (consigne.md question 1)"
+        },
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "VerpackDG par. 46 Abs. 4 Nr. 1 : pas de Pfand sur un emballage qui n'est pas destine a un consommateur en Allemagne"
+        },
+        "amountSource": "law",
+        "discountApplicable": false,
+        "amountIncludesVat": true,
+        "unitPriceIncluded": false,
+        "display": {
+          "typeMention": {
+            "text": "EINWEG",
+            "size": "au_moins_prix"
+          }
+        }
+      }
+    },
+    {
+      "id": "de-pfand-mehrweg",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "DE",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2003-01-01",
+      "validTo": null,
+      "selection": {
+        "any": [
+          {
+            "attribute": "container",
+            "values": [
+              "de-mehrweg-flasche",
+              "de-mehrweg-kasten"
+            ]
+          },
+          {
+            "attribute": "container_2",
+            "values": [
+              "de-mehrweg-flasche",
+              "de-mehrweg-kasten"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "slots": [
+        "",
+        "_2"
+      ],
+      "outOfSystem": {
+        "default": "charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.08",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "de-mehrweg-flasche"
+              ]
+            }
+          },
+          {
+            "amount": "1.50",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "de-mehrweg-kasten"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "follow_product",
+        "label": {
+          "de": "Pfand (Mehrweg)",
+          "en": "Deposit (reusable)",
+          "fr": "Consigne (reutilisable)"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "pfand-badge"
+      },
+      "invoice": {
+        "textRef": "pfand-ligne"
+      },
+      "export": {
+        "field": "pfand_mehrweg"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "S",
+        "source": "https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/abfall/mehrweg-oder-einweg-unterschiede-und-regeln-beim-pfand-11504",
+        "verifiedOn": "2026-11-29",
+        "extraSources": [
+          "https://www.bundesfinanzministerium.de/Web/DE/Themen/Steuern/Steuerarten/Umsatzsteuer/Umsatzsteuer_Anwendungserlass/umsatzsteuer_anwendungserlass.html",
+          "https://www.gesetze-im-internet.de/verpackdg/__47.html"
+        ],
+        "outOfSystem": {
+          "default": "charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "consigne contractuelle du marchand, pas de systeme legal"
+        },
+        "amountSource": "merchant",
+        "amountBounds": {
+          "de-mehrweg-flasche": {
+            "min": "0.01",
+            "max": "5.00"
+          },
+          "de-mehrweg-kasten": {
+            "min": "0.01",
+            "max": "50.00"
+          }
+        },
+        "discountApplicable": false,
+        "unitPriceIncluded": false,
+        "display": {
+          "typeMention": {
+            "text": "MEHRWEG",
+            "size": "au_moins_prix"
+          }
+        }
+      }
+    },
+    {
+      "id": "dk-pant",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "DK",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2025-07-01",
+      "validTo": "2029-01-01",
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "dk-pant-a",
+              "dk-pant-b",
+              "dk-pant-c"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "1.00",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "dk-pant-a"
+              ]
+            }
+          },
+          {
+            "amount": "1.50",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "dk-pant-b"
+              ]
+            }
+          },
+          {
+            "amount": "3.00",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "dk-pant-c"
+              ]
+            }
+          }
+        ],
+        "currency": "DKK",
+        "rounding": "half_up_2",
+        "taxMode": "follow_product",
+        "label": {
+          "da": "Pant",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up",
+        "amountIncludesTax": true,
+        "vatRates": [
+          {
+            "from": "1992-01-01",
+            "to": null,
+            "standard": "25",
+            "reduced": null
+          }
+        ]
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "dk-pant.display"
+      },
+      "export": {
+        "field": "pant_dk"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://www.retsinformation.dk/eli/lta/2025/606/pdf",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://tax.dk/jv/da/D_A_8_1_1_2_4.htm",
+          "https://www.retsinformation.dk/eli/lta/2017/1696/pdf"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "vendeur a distance = importateur au Danemark (par. 2 nr. 16)"
+        },
+        "amountSource": "law",
+        "discountApplicable": false,
+        "amountIncludesVat": true
+      }
+    },
+    {
+      "id": "ee-pant",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "EE",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2015-02-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "ee-pant"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.10",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "ee-pant"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "et": "Pant",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "ee-pant.display"
+      },
+      "export": {
+        "field": "pant_ee"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://www.riigiteataja.ee/akt/112022025004",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://www.riigiteataja.ee/akt/107012026023",
+          "https://www.riigiteataja.ee/akt/KMS",
+          "https://emta.ee/ariklient/maksud-ja-tasumine/kaibemaks/kaibemaksuseaduse-uldpohimotted/korduskasutuspakend"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "consigne du systeme national, remboursable dans ce pays seulement"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "fi-pantti",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "FI",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2024-09-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "fi-pantti-010",
+              "fi-pantti-015",
+              "fi-pantti-020",
+              "fi-pantti-040"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.10",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "fi-pantti-010"
+              ]
+            }
+          },
+          {
+            "amount": "0.15",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "fi-pantti-015"
+              ]
+            }
+          },
+          {
+            "amount": "0.20",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "fi-pantti-020"
+              ]
+            }
+          },
+          {
+            "amount": "0.40",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "fi-pantti-040"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "taxable",
+        "label": {
+          "fi": "Pantti",
+          "sv": "Pant",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up",
+        "amountIncludesTax": true,
+        "vatRates": [
+          {
+            "from": "2024-09-01",
+            "to": "2025-12-31",
+            "standard": "25.5",
+            "reduced": "14"
+          },
+          {
+            "from": "2026-01-01",
+            "to": null,
+            "standard": "25.5",
+            "reduced": "13.5"
+          }
+        ]
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "fi-pantti.display"
+      },
+      "export": {
+        "field": "pantti_fi"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://finlex.fi/api/media/statute/81650/mainPdf/main.pdf",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://www.palpa.fi/for-consumers/what-kind-of-packaging-can-be-returned/",
+          "https://palpa.fi/static/studio/pub/Materiaalipankki/Hinnastot/Price%20list_PET_2027-01-01.pdf",
+          "https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/",
+          "https://finlex.fi/api/media/statute/101319/mainPdf/main.pdf"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "non verifie"
+        },
+        "amountSource": "law",
+        "discountApplicable": false,
+        "amountIncludesVat": true
+      }
+    },
+    {
+      "id": "gb-drs-2027",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "GB",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2027-10-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "gb-drs"
+            ]
+          }
+        ]
+      },
+      "subJurisdictions": [
+        "GB-ENG",
+        "GB-NIR",
+        "GB-SCT"
+      ],
+      "unknownSubdivision": "apply",
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.20",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "gb-drs"
+              ]
+            }
+          }
+        ],
+        "currency": "GBP",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "drs-uk-triple",
+        "infoUrl": "https://www.exchangeforchange.co.uk/consumers"
+      },
+      "invoice": {
+        "textRef": "drs-uk-ligne"
+      },
+      "export": {
+        "field": "drs_uk"
+      },
+      "meta": {
+        "status": "planned",
+        "proof": "P",
+        "source": "https://www.legislation.gov.uk/uksi/2025/67/made/data.htm",
+        "verifiedOn": "2026-11-30",
+        "extraSources": [
+          "https://gov.uk/guidance/deposit-return-scheme-drinks-producer-and-retailer-responsibilities",
+          "https://www.gov.uk/government/publications/vat-provisions-for-deposit-return-schemes-drs/vat-provisions-for-drink-deposit-return-schemes",
+          "https://www.exchangeforchange.co.uk/",
+          "https://www.exchangeforchange.co.uk/retailers",
+          "https://www.gov.scot/policies/managing-waste/deposit-return-scheme",
+          "https://www.gov.uk/government/publications/vat-provisions-for-deposit-return-schemes-drs/draft-legislation-accessible-version"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "reg. 3 et 5 : fournisseur etabli au Royaume-Uni"
+        },
+        "outOfScope": [
+          {
+            "material": "verre",
+            "source": "https://www.legislation.gov.uk/uksi/2025/67/made/data.htm"
+          },
+          {
+            "material": "hdpe",
+            "source": "https://gov.uk/guidance/deposit-return-scheme-drinks-producer-and-retailer-responsibilities"
+          }
+        ],
+        "amountSource": "law",
+        "discountApplicable": false,
+        "display": {
+          "triplePrice": true,
+          "refundInfo": true
+        }
+      }
+    },
+    {
+      "id": "gb-wls-drs-2027",
+      "version": 3,
+      "obligation": "consigne",
+      "jurisdiction": "GB-WLS",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2027-10-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "gb-wls-drs",
+              "gb-drs"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.20",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "gb-wls-drs",
+                "gb-drs"
+              ]
+            }
+          }
+        ],
+        "currency": "GBP",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "en": "Deposit",
+          "cy": "Blaendal",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "drs-uk-triple",
+        "infoUrl": "https://www.exchangeforchange.co.uk/consumers"
+      },
+      "invoice": {
+        "textRef": "drs-uk-ligne"
+      },
+      "export": {
+        "field": "drs_wls"
+      },
+      "meta": {
+        "status": "planned",
+        "proof": "P",
+        "source": "https://www.legislation.gov.uk/wsi/2026/103/made/data.htm",
+        "verifiedOn": "2026-11-30",
+        "extraSources": [
+          "https://www.exchangeforchange.co.uk/retailers",
+          "https://www.packagingnews.co.uk/news/waste-management/exchange-for-change-appointed-in-wales-giving-uk-drs-administrator-consistency-20-08-2026",
+          "https://www.refreshmentmag.com/news/exchange-for-change-appointed-to-manage-wales-deposit-return-scheme",
+          "https://www.gov.uk/government/publications/vat-provisions-for-deposit-return-schemes-drs/vat-provisions-for-drink-deposit-return-schemes"
+        ],
+        "replaces": {
+          "version": 2,
+          "reason": "2026-12-01 (T297) : un contenant gb-drs (PET, aluminium, acier, 150 ml a 3 l) vendu au Pays de Galles est dans le systeme gallois, meme champ et meme montant ; l'assistant ne pose que gb-drs depuis T287 (Shopify ne donne pas de nation). Sans cela, une vente a nation galloise connue (point de vente gallois) ne recevait aucune consigne."
+        },
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "non verifie"
+        },
+        "outOfScope": [
+          {
+            "material": "verre",
+            "source": "https://www.legislation.gov.uk/wsi/2026/103/made/data.htm",
+            "until": "2031-09-30"
+          }
+        ],
+        "amountSource": "law",
+        "discountApplicable": false,
+        "display": {
+          "triplePrice": true
+        }
+      }
+    },
+    {
+      "id": "hr-povratna-naknada",
+      "version": 2,
+      "obligation": "consigne",
+      "jurisdiction": "HR",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2025-01-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "hr-povratna"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.10",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "hr-povratna"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "hr": "Povratna naknada",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "hr-povratna-naknada.display"
+      },
+      "export": {
+        "field": "naknada_hr"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://narodne-novine.nn.hr/clanci/sluzbeni/2024_11_137_2258.html",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://porezna-uprava.gov.hr/hr/povratna-naknada-azurirano-3-10-2025/7815",
+          "https://narodne-novine.nn.hr/clanci/sluzbeni/2023_11_137_1864.html"
+        ],
+        "replaces": {
+          "version": 1,
+          "reason": "2025-01-01 : 0,07 -> 0,10 EUR"
+        },
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "consigne du systeme national, remboursable dans ce pays seulement"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "hu-visszavaltasi-dij",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "HU",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2024-01-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "hu-egyutas"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "50",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "hu-egyutas"
+              ]
+            }
+          }
+        ],
+        "currency": "HUF",
+        "rounding": "entier",
+        "taxMode": "exempt",
+        "label": {
+          "hu": "Visszavaltasi dij",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "hu-visszavaltasi-dij.display"
+      },
+      "export": {
+        "field": "dij_hu"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://njt.jog.gov.hu/jogszabaly/2023-450-20-22",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://nav.gov.hu/ado/adozasi_kerdes/2023-11_-_Az_egyes_italtermekek_csomagolasa_visszavaltasi_dijanak_kezelese_az_afaban",
+          "https://njt.jog.gov.hu/jogszabaly/2007-127-00-00",
+          "https://mkik.hu/download/287/mnksz-mkik-drs-tajekoztato-1129"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "consigne du systeme national, remboursable dans ce pays seulement"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "ie-drs",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "IE",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2024-02-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "ie-small",
+              "ie-large"
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "attribute": "exempt",
+            "values": [
+              true
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.15",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "ie-small"
+              ]
+            }
+          },
+          {
+            "amount": "0.25",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "ie-large"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "en": "Deposit (refundable)",
+          "ga": "Earlais",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "drs-badge"
+      },
+      "invoice": {
+        "textRef": "drs-ligne-separee"
+      },
+      "export": {
+        "field": "drs_ie"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://www.irishstatutebook.ie/eli/2024/si/33/made/en/print",
+        "verifiedOn": "2026-11-29",
+        "extraSources": [
+          "https://www.irishstatutebook.ie/eli/2024/si/555/made/en/print",
+          "https://revisedacts.lawreform.ie/eli/2010/act/31/section/92A/revised/en/html",
+          "https://www.revenue.ie/en/vat/accounting-for-vat/deposit-return-scheme/index.aspx",
+          "https://re-turn.ie/wp-content/uploads/Retailer-Need-To-Know-V.2-1.pdf"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "le producteur est le premier a mettre sur le marche irlandais"
+        },
+        "amountSource": "law",
+        "discountApplicable": false,
+        "display": {
+          "refundableMention": true
+        }
+      }
+    },
+    {
+      "id": "lt-uzstatas",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "LT",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2016-02-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "lt-uzstatas"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.10",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "lt-uzstatas"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "lt": "Užstatas",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "lt-uzstatas.display"
+      },
+      "export": {
+        "field": "uzstatas_lt"
+      },
+      "meta": {
+        "status": "to_verify",
+        "proof": "S",
+        "source": "https://grazintiverta.lt/en/retailers/responsibilities/106",
+        "verifiedOn": "2026-12-01",
+        "toVerify": [
+          "official_text"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "non verifie"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "lv-depozits",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "LV",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2022-02-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "lv-depozits"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.10",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "lv-depozits"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "lv": "Depozīts",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "lv-depozits.display"
+      },
+      "export": {
+        "field": "depozits_lv"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://likumi.lv/ta/id/316731-depozita-sistemas-darbibas-noteikumi",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://www.vid.gov.lv/lv/media/1491/download",
+          "https://likumi.lv/ta/id/253451-pievienotas-vertibas-nodokla-likums",
+          "https://likumi.lv/ta/id/57207"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "consigne du systeme national, remboursable dans ce pays seulement"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "mt-bcrs",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "MT",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2022-11-14",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "mt-bcrs"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.10",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "mt-bcrs"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "en": "BCRS Refundable Deposit",
+          "mt": "Depozitu",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "mt-bcrs.display"
+      },
+      "invoice": {
+        "textRef": "bcrs-ligne-et-numero"
+      },
+      "export": {
+        "field": "bcrs_mt"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://nicholasinstitute.duke.edu/sites/default/files/plastics-policies/4989_N_2020_Beverage_Containers_Recycling_Regulations.pdf",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://bcrsmalta.mt/faqs/",
+          "https://faolex.fao.org/docs/pdf/mlt203555.pdf"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "reg. 2 : le vendeur a distance qui met sur le marche maltais est producteur"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "nl-statiegeld",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "NL",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2023-04-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "nl-pet-klein",
+              "nl-pet-groot",
+              "nl-blik"
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "attribute": "exempt",
+            "values": [
+              true
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.15",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "nl-pet-klein"
+              ]
+            }
+          },
+          {
+            "amount": "0.25",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "nl-pet-groot"
+              ]
+            }
+          },
+          {
+            "amount": "0.15",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "nl-blik"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "nl": "Statiegeld",
+          "en": "Deposit",
+          "de": "Pfand",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "statiegeld-badge"
+      },
+      "invoice": {
+        "textRef": "statiegeld-ligne"
+      },
+      "export": {
+        "field": "statiegeld"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "O",
+        "source": "https://www.statiegeldnederland.nl/gm-files/beleid-statiegeldflessen-en-blik-2026-snl.pdf",
+        "verifiedOn": "2026-11-29",
+        "extraSources": [
+          "https://www.rijksoverheid.nl/onderwerpen/afval/verpakkingen-en-verpakkingsafval",
+          "https://zoek.officielebekendmakingen.nl/stcrt-2025-33827.html",
+          "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/btw_berekenen_aan_uw_klanten/waarover_btw_berekenen/goederen/btw_berekenen_over_goederen"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "statiegeld lie au logo et au marche neerlandais"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "no-pant",
+      "version": 2,
+      "obligation": "consigne",
+      "jurisdiction": "NO",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2018-09-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "no-pant-2",
+              "no-pant-3"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "2.00",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "no-pant-2"
+              ]
+            }
+          },
+          {
+            "amount": "3.00",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "no-pant-3"
+              ]
+            }
+          }
+        ],
+        "currency": "NOK",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "nb": "Pant",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "no-pant.display"
+      },
+      "export": {
+        "field": "pant_no"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "O",
+        "source": "https://infinitum.no/en/collect-deposit/producer-and-importer/",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://infinitum.no/no/pantesystemet/hva-kan-pantes/",
+          "https://www.miljodirektoratet.no/regelverk/forskrifter/avfallsforskriften/drikkevaremballasje-kommentarer/",
+          "https://oppslag.rettskilder.skatteetaten.no/rettskilder2/type/handboker/merverdiavgiftshandboken/gjeldende/MVA2025_M-1/MVA2025_M-1-3/MVA2025_M-1-3.2",
+          "https://lovdata.no/dokument/SF/forskrift/2012-11-14-1066"
+        ],
+        "replaces": {
+          "version": 1,
+          "reason": "2018 : 1 et 2,50 NOK -> 2 et 3 NOK"
+        },
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "pant Infinitum remboursable en Norvege seulement ; envoi etranger : VOEC exclut denrees et produits a accise, dedouanement a la frontiere (Tolletaten)"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "pl-kaucja",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "PL",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2025-10-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "pl-jednorazowe",
+              "pl-szklo-wielorazowe"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.50",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "pl-jednorazowe"
+              ]
+            }
+          },
+          {
+            "amount": "1.00",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "pl-szklo-wielorazowe"
+              ]
+            }
+          }
+        ],
+        "currency": "PLN",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "pl": "Kaucja",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "pl-kaucja.display"
+      },
+      "export": {
+        "field": "kaucja_pl"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://api.sejm.gov.pl/eli/acts/DU/2026/619/text.pdf",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://api.sejm.gov.pl/eli/acts/DU/2024/1046/text.html",
+          "https://api.sejm.gov.pl/eli/acts/DU/2026/1263/text.pdf",
+          "https://www.gov.pl/web/klimat/system-kaucyjny-zasady"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "consigne du systeme national, remboursable dans ce pays seulement"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "pt-volta",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "PT",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2026-04-10",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "pt-volta"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.10",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "pt-volta"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "pt": "Depósito",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "pt-volta.display"
+      },
+      "export": {
+        "field": "deposito_pt"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "P",
+        "source": "https://ccdr-lvt.pt/wp-content/uploads/2025/01/DL-24-2024-gestao-residuos.pdf",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://info.portaldasfinancas.gov.pt/pt/apoio_contribuinte/questoes_frequentes/pages/faqs-00640.aspx",
+          "https://portugal.gov.pt/pt/gc25/comunicacao/noticias/volta-sistema-de-deposito-e-reembolso-de-embalagens-entra-em-vigor"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "consigne du systeme national, remboursable dans ce pays seulement"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    },
+    {
+      "id": "ro-sgr",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "RO",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2023-11-30",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "ro-sgr"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.50",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "ro-sgr"
+              ]
+            }
+          }
+        ],
+        "currency": "RON",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "ro": "Garantie SGR",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "ro-sgr.display"
+      },
+      "export": {
+        "field": "sgr_ro"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "O",
+        "source": "https://production.returosgr.ro/sites/default/files/2023-11/Manualul%20SGR%20pentru%20comercianti.pdf",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://static.anaf.ro/static/10/Anaf/legislatie/OUG_78_2024.pdf"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "garantie liee au logo SGR"
+        },
+        "amountSource": "law",
+        "discountApplicable": false,
+        "exportDeclaration": "returo_mensuelle"
+      }
+    },
+    {
+      "id": "se-pant",
+      "version": 2,
+      "obligation": "consigne",
+      "jurisdiction": "SE",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2025-09-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "se-pant-1",
+              "se-pant-2",
+              "se-pant-3"
+            ]
+          }
+        ],
+        "exclude": [
+          {
+            "attribute": "exempt",
+            "values": [
+              true
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "1.00",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "se-pant-1"
+              ]
+            }
+          },
+          {
+            "amount": "2.00",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "se-pant-2"
+              ]
+            }
+          },
+          {
+            "amount": "3.00",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "se-pant-3"
+              ]
+            }
+          }
+        ],
+        "currency": "SEK",
+        "rounding": "half_up_2",
+        "taxMode": "follow_product",
+        "label": {
+          "sv": "Pant",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up",
+        "amountIncludesTax": true,
+        "vatRates": [
+          {
+            "from": "2023-07-01",
+            "to": "2026-03-31",
+            "standard": "25",
+            "reduced": "12"
+          },
+          {
+            "from": "2026-04-01",
+            "to": "2027-12-31",
+            "standard": "25",
+            "reduced": "6"
+          },
+          {
+            "from": "2028-01-01",
+            "to": null,
+            "standard": "25",
+            "reduced": "12"
+          }
+        ]
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "pant-badge"
+      },
+      "invoice": {
+        "textRef": "pant-ligne"
+      },
+      "export": {
+        "field": "pant_se"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "O",
+        "source": "https://www.pantamera.nu/globalassets/documents/eng_returpack_pant_och_avgifter_2026.pdf",
+        "verifiedOn": "2026-11-29",
+        "extraSources": [
+          "https://www.naturvardsverket.se/vagledning-och-stod/producentansvar/producentansvar-for-forpackningar/retursystem-for-plastflaskor-och-metallburkar/",
+          "https://www.pantamera.nu/en/company/breweries-producers--importers/reduced-vat-on-food",
+          "https://mb.cision.com/Main/664/4226720/3637423.pdf",
+          "https://data.riksdagen.se/dokument/sfs-2023-200.text"
+        ],
+        "replaces": {
+          "version": 1,
+          "reason": "2025-09-01 : 2 kr et 3 kr ; les contenants marques 1 kr restent vendables (montant imprime)"
+        },
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "produits hors systeme suedois non vendables en Suede ; pant suedois non remboursable ailleurs"
+        },
+        "amountSource": "law",
+        "discountApplicable": false,
+        "amountIncludesVat": true
+      }
+    },
+    {
+      "id": "sk-zaloha",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "SK",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2022-01-01",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "sk-zaloha"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [
+          {
+            "amount": "0.15",
+            "when": {
+              "attribute": "container",
+              "values": [
+                "sk-zaloha"
+              ]
+            }
+          }
+        ],
+        "currency": "EUR",
+        "rounding": "half_up_2",
+        "taxMode": "exempt",
+        "label": {
+          "sk": "Zaloha",
+          "en": "Deposit",
+          "fr": "Consigne"
+        },
+        "currencyPolicy": "convert_round_up"
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "sk-zaloha.display"
+      },
+      "export": {
+        "field": "zaloha_sk"
+      },
+      "meta": {
+        "status": "active",
+        "proof": "O",
+        "source": "https://static.slov-lex.sk/static/SK/ZZ/2019/302/20230101.html",
+        "verifiedOn": "2026-12-01",
+        "extraSources": [
+          "https://slovenskozalohuje.sk/obchodnik/",
+          "https://static.slov-lex.sk/static/SK/ZZ/2019/347/20221001.html",
+          "https://static.slov-lex.sk/static/SK/ZZ/2004/222/20260101.html"
+        ],
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "art. 5a : contenants non enregistres interdits"
+        },
+        "amountSource": "law",
+        "discountApplicable": false
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "perso-consigne",
+      "version": 1,
+      "obligation": "consigne",
+      "jurisdiction": "*",
+      "base": "destination",
+      "channels": [
+        "online",
+        "pos",
+        "draft",
+        "b2b"
+      ],
+      "validFrom": "2026-11-28",
+      "validTo": null,
+      "selection": {
+        "all": [
+          {
+            "attribute": "container",
+            "values": [
+              "perso"
+            ]
+          }
+        ]
+      },
+      "multiplier": "containers_per_unit",
+      "outOfSystem": {
+        "default": "do_not_charge",
+        "options": [
+          "do_not_charge",
+          "block",
+          "charge"
+        ]
+      },
+      "fee": {
+        "per": "unit",
+        "schedule": [],
+        "currency": null,
+        "rounding": "half_up_2",
+        "taxMode": "merchant",
+        "label": {
+          "en": "Deposit",
+          "fr": "Consigne"
+        }
+      },
+      "display": {
+        "placements": [
+          "product_page",
+          "cart"
+        ],
+        "textRef": "perso-consigne.display"
+      },
+      "export": {
+        "field": "consigne_perso"
+      },
+      "meta": {
+        "status": "active",
+        "proof": null,
+        "source": "https://help.shopify.com/en/manual/taxes/additional-fees",
+        "verifiedOn": "2026-11-28",
+        "outOfSystem": {
+          "default": "do_not_charge",
+          "options": [
+            "do_not_charge",
+            "block",
+            "charge"
+          ],
+          "reason": "pays choisis par le marchand"
+        },
+        "amountSource": "merchant",
+        "discountApplicable": false
+      }
+    }
+  ],
+  "pending": [],
+  "texts": {
+    "bcrs-ligne-et-numero": {
+      "en": "BCRS Refundable Deposit. BCRS registration no. {numero_bcrs}",
+      "de": "BCRS Refundable Deposit (Pfand). BCRS-Registrierungsnr. {numero_bcrs}",
+      "nl": "BCRS Refundable Deposit (statiegeld). BCRS-registratienr. {numero_bcrs}",
+      "sv": "BCRS Refundable Deposit (pant). BCRS-registreringsnr. {numero_bcrs}",
+      "fr": "BCRS Refundable Deposit (consigne). N° d'enregistrement BCRS {numero_bcrs}"
+    },
+    "dk-pant.display": {
+      "da": "+ pant {montant}",
+      "en": "plus {montant} deposit"
+    },
+    "drs-badge": {
+      "en": "plus {montant} refundable deposit",
+      "de": "zzgl. {montant} Pfand (wird erstattet)",
+      "nl": "plus {montant} statiegeld (u krijgt het terug)",
+      "sv": "plus {montant} pant (återbetalas)",
+      "fr": "plus {montant} de consigne remboursable"
+    },
+    "drs-ligne-separee": {
+      "en": "Refundable deposit: return the empty container to get it back (re-turn.ie).",
+      "de": "Pfand, wird erstattet: leeren Behälter zurückgeben (re-turn.ie).",
+      "nl": "Statiegeld, terugbetaalbaar: lever de lege verpakking in (re-turn.ie).",
+      "sv": "Pant, återbetalas: lämna tillbaka den tomma förpackningen (re-turn.ie).",
+      "fr": "Consigne remboursable : rapportez l'emballage vide (re-turn.ie)."
+    },
+    "drs-uk-ligne": {
+      "en": "Refundable deposit: return the empty container to get it back.",
+      "de": "Pfand, wird erstattet: leeren Behälter zurückgeben.",
+      "nl": "Statiegeld, terugbetaalbaar: lever de lege verpakking in.",
+      "sv": "Pant, återbetalas: lämna tillbaka den tomma förpackningen.",
+      "fr": "Consigne remboursable : rapportez l'emballage vide."
+    },
+    "drs-uk-triple": {
+      "en": "Price {prix_hors_consigne} + {montant} deposit = {prix_avec_consigne}. A deposit is charged on this item and refunded when you return the empty container.",
+      "de": "Preis {prix_hors_consigne} + {montant} Pfand = {prix_avec_consigne}. Auf diesen Artikel wird ein Pfand erhoben, das bei Rückgabe des leeren Behälters erstattet wird.",
+      "nl": "Prijs {prix_hors_consigne} + {montant} statiegeld = {prix_avec_consigne}. Op dit artikel wordt statiegeld gerekend, dat u terugkrijgt als u de lege verpakking inlevert.",
+      "sv": "Pris {prix_hors_consigne} + {montant} pant = {prix_avec_consigne}. Pant tas ut på denna vara och återbetalas när du lämnar tillbaka den tomma förpackningen.",
+      "fr": "Prix {prix_hors_consigne} + {montant} de consigne = {prix_avec_consigne}. Une consigne est facturée sur cet article et remboursée au retour de l'emballage vide."
+    },
+    "ee-pant.display": {
+      "et": "+ pant {montant}"
+    },
+    "fi-pantti.display": {
+      "fi": "{prix_avec_consigne} (sis. pantti {montant})",
+      "sv": "{prix_avec_consigne} (inkl. pant {montant})",
+      "en": "{prix_avec_consigne} (incl. {montant} deposit)"
+    },
+    "hr-povratna-naknada.display": {
+      "hr": "+ povratna naknada {montant}"
+    },
+    "hu-visszavaltasi-dij.display": {
+      "hu": "+ {montant} visszavaltasi dij"
+    },
+    "lt-uzstatas.display": {
+      "lt": "+ užstatas {montant}"
+    },
+    "lv-depozits.display": {
+      "lv": "+ depozīts {montant}"
+    },
+    "mt-bcrs.display": {
+      "en": "Total {prix_avec_consigne}, including {montant} BCRS refundable deposit"
+    },
+    "no-pant.display": {
+      "nb": "+ pant {montant}"
+    },
+    "pant-badge": {
+      "sv": "+ pant {montant}",
+      "en": "plus {montant} deposit",
+      "de": "zzgl. {montant} Pfand",
+      "nl": "plus {montant} statiegeld",
+      "fr": "plus {montant} de consigne"
+    },
+    "pant-ligne": {
+      "en": "The deposit is refunded when the empty container is returned.",
+      "de": "Das Pfand wird bei Rückgabe des Leerguts erstattet.",
+      "nl": "Het statiegeld krijgt u terug bij inlevering van de lege verpakking.",
+      "sv": "Panten återbetalas när den tomma förpackningen lämnas tillbaka.",
+      "fr": "La consigne est remboursée au retour de l'emballage vide."
+    },
+    "perso-consigne.display": {
+      "en": "plus {montant} deposit"
+    },
+    "pfand-badge": {
+      "de": "zzgl. {montant} Pfand",
+      "en": "plus {montant} deposit",
+      "nl": "plus {montant} statiegeld",
+      "sv": "plus {montant} pant",
+      "fr": "plus {montant} de consigne"
+    },
+    "pfand-ligne": {
+      "en": "The deposit is refunded when the empty container is returned.",
+      "de": "Das Pfand wird bei Rückgabe des Leerguts erstattet.",
+      "nl": "Het statiegeld krijgt u terug bij inlevering van de lege verpakking.",
+      "sv": "Panten återbetalas när den tomma förpackningen lämnas tillbaka.",
+      "fr": "La consigne est remboursée au retour de l'emballage vide."
+    },
+    "pfand-ligne-0-prozent": {
+      "en": "Deposit, 0 % VAT, refunded when the empty container is returned.",
+      "de": "Pfand, 0 % USt., wird bei Rückgabe des Leerguts erstattet.",
+      "nl": "Statiegeld, 0 % btw, terug bij inlevering van de lege verpakking.",
+      "sv": "Pant, 0 % moms, återbetalas när den tomma förpackningen lämnas tillbaka.",
+      "fr": "Consigne, TVA 0 %, remboursée au retour de l'emballage vide."
+    },
+    "pl-kaucja.display": {
+      "pl": "+ kaucja {montant}"
+    },
+    "pt-volta.display": {
+      "pt": "+ depósito {montant}"
+    },
+    "ro-sgr.display": {
+      "ro": "+ garantie SGR {montant}"
+    },
+    "sk-zaloha.display": {
+      "sk": "+ zaloha {montant}"
+    },
+    "statiegeld-badge": {
+      "nl": "excl. {montant} statiegeld",
+      "en": "plus {montant} deposit",
+      "de": "zzgl. {montant} Pfand",
+      "sv": "plus {montant} pant",
+      "fr": "plus {montant} de consigne"
+    },
+    "statiegeld-ligne": {
+      "en": "Deposit, no VAT, refunded when the empty container is returned.",
+      "de": "Pfand, ohne USt., wird bei Rückgabe des Leerguts erstattet.",
+      "nl": "Statiegeld, geen btw, terug bij inlevering van de lege verpakking.",
+      "sv": "Pant, utan moms, återbetalas när den tomma förpackningen lämnas tillbaka.",
+      "fr": "Consigne, sans TVA, remboursée au retour de l'emballage vide."
+    }
+  },
+  "containers": {
+    "at-einweg": {
+      "systeme": "ewp",
+      "pays": "AT",
+      "description": "Einweg Pfand Oesterreich (plastique, metal)",
+      "materiaux": [
+        "pet",
+        "plastique",
+        "canette"
+      ],
+      "volume_ml": [
+        100,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "de-einweg": {
+      "systeme": "dpg",
+      "pays": "DE",
+      "description": "Einweg pfandpflichtig (logo DPG), verre, metal, plastique, carton",
+      "materiaux": [
+        "pet",
+        "plastique",
+        "canette",
+        "verre",
+        "carton"
+      ],
+      "volume_ml": [
+        100,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "de-mehrweg-flasche": {
+      "systeme": "mehrweg-de",
+      "pays": "DE",
+      "description": "Bouteille reutilisable (biere, eau, soda)",
+      "materiaux": [
+        "verre",
+        "pet"
+      ],
+      "volume_ml": [
+        100,
+        3000
+      ],
+      "usage": "mehrweg"
+    },
+    "de-mehrweg-kasten": {
+      "systeme": "mehrweg-de",
+      "pays": "DE",
+      "description": "Caisse reutilisable",
+      "materiaux": [
+        "plastique"
+      ],
+      "volume_ml": null,
+      "usage": "mehrweg"
+    },
+    "dk-pant-a": {
+      "systeme": "dansk-retursystem",
+      "pays": "DK",
+      "description": "Marque A : canette, verre et autre emballage non plastique jusqu'a 99 cl",
+      "materiaux": [
+        "canette",
+        "verre"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "dk-pant-b": {
+      "systeme": "dansk-retursystem",
+      "pays": "DK",
+      "description": "Marque B : plastique jusqu'a 99 cl",
+      "materiaux": [
+        "pet",
+        "plastique"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "dk-pant-c": {
+      "systeme": "dansk-retursystem",
+      "pays": "DK",
+      "description": "Marque C : plus de 99 cl, ou verre reutilisable de plus de 50 cl",
+      "materiaux": [
+        "pet",
+        "canette",
+        "verre"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "ee-pant": {
+      "systeme": "eesti-pandipakend",
+      "pays": "EE",
+      "description": "Plastique, verre, metal, 0,1 a 3 L (biere, cidre, boissons peu alcoolisees, sans alcool)",
+      "materiaux": [
+        "pet",
+        "canette",
+        "verre"
+      ],
+      "volume_ml": [
+        100,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "fi-pantti-010": {
+      "systeme": "palpa",
+      "pays": "FI",
+      "description": "Marque 0,10 EUR : plastique de 0,35 L ou moins, verre et autres",
+      "materiaux": [
+        "pet",
+        "verre"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "fi-pantti-015": {
+      "systeme": "palpa",
+      "pays": "FI",
+      "description": "Marque 0,15 EUR : emballage metallique",
+      "materiaux": [
+        "canette"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "fi-pantti-020": {
+      "systeme": "palpa",
+      "pays": "FI",
+      "description": "Marque 0,20 EUR : plastique de plus de 0,35 L et moins de 1,0 L",
+      "materiaux": [
+        "pet"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "fi-pantti-040": {
+      "systeme": "palpa",
+      "pays": "FI",
+      "description": "Marque 0,40 EUR : plastique de 1,0 L ou plus",
+      "materiaux": [
+        "pet"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "gb-drs": {
+      "systeme": "uk-dmo",
+      "pays": "GB",
+      "description": "Aluminium, acier, PET, 150 ml a 3 L (Angleterre, NI, Ecosse)",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": [
+        150,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "gb-wls-drs": {
+      "systeme": "wales-dmo",
+      "pays": "GB",
+      "description": "Pays de Galles, plastique ou metal 150 ml a 3 L (verre : 0 p jusqu'au 2031-09-30, WSI 2026/103, pas de code)",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": [
+        150,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "hr-povratna": {
+      "systeme": "fzoeu",
+      "pays": "HR",
+      "description": "Plastique, verre, metal jetable, logo du systeme",
+      "materiaux": [
+        "pet",
+        "canette",
+        "verre"
+      ],
+      "volume_ml": [
+        1,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "hu-egyutas": {
+      "systeme": "mohu",
+      "pays": "HU",
+      "description": "Jetable PET, metal ou verre",
+      "materiaux": [
+        "pet",
+        "canette",
+        "verre"
+      ],
+      "volume_ml": [
+        100,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "ie-large": {
+      "systeme": "re-turn",
+      "pays": "IE",
+      "description": "PET, aluminium ou acier, plus de 500 ml a 3 L",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": [
+        501,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "ie-small": {
+      "systeme": "re-turn",
+      "pays": "IE",
+      "description": "PET, aluminium ou acier, 150 a 500 ml",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": [
+        150,
+        500
+      ],
+      "usage": "einweg"
+    },
+    "lt-uzstatas": {
+      "systeme": "usad",
+      "pays": "LT",
+      "description": "Verre, plastique, metal jetable",
+      "materiaux": [
+        "pet",
+        "canette",
+        "verre"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "lv-depozits": {
+      "systeme": "dio",
+      "pays": "LV",
+      "description": "PET, canette ou verre consigne",
+      "materiaux": [
+        "pet",
+        "canette",
+        "verre"
+      ],
+      "volume_ml": [
+        100,
+        2999
+      ],
+      "usage": "einweg"
+    },
+    "mt-bcrs": {
+      "systeme": "bcrs",
+      "pays": "MT",
+      "description": "Canette, PET ou verre jetable",
+      "materiaux": [
+        "pet",
+        "canette",
+        "verre"
+      ],
+      "volume_ml": [
+        100,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "nl-blik": {
+      "systeme": "statiegeld-nl",
+      "pays": "NL",
+      "description": "Canette metal (logo statiegeldblik)",
+      "materiaux": [
+        "canette"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "nl-pet-groot": {
+      "systeme": "statiegeld-nl",
+      "pays": "NL",
+      "description": "Grande bouteille plastique, 1 a 3 L",
+      "materiaux": [
+        "pet",
+        "plastique"
+      ],
+      "volume_ml": [
+        1000,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "nl-pet-klein": {
+      "systeme": "statiegeld-nl",
+      "pays": "NL",
+      "description": "Petite bouteille plastique, moins de 1 L",
+      "materiaux": [
+        "pet",
+        "plastique"
+      ],
+      "volume_ml": [
+        1,
+        999
+      ],
+      "usage": "einweg"
+    },
+    "no-pant-2": {
+      "systeme": "infinitum",
+      "pays": "NO",
+      "description": "Jusqu'a 0,5 L inclus",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": [
+        1,
+        500
+      ],
+      "usage": "einweg"
+    },
+    "no-pant-3": {
+      "systeme": "infinitum",
+      "pays": "NO",
+      "description": "Plus de 0,5 L, jusqu'a 3 L",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": [
+        501,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "perso": {
+      "systeme": "personnalise",
+      "pays": null,
+      "description": "Consigne personnalisee creee par le marchand",
+      "materiaux": null,
+      "volume_ml": null,
+      "usage": null
+    },
+    "pl-jednorazowe": {
+      "systeme": "kaucja-pl",
+      "pays": "PL",
+      "description": "Bouteille plastique jetable jusqu'a 3 L (hors verre ou metal a bouchon plastique), canette metal jusqu'a 1 L",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": [
+        1,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "pl-szklo-wielorazowe": {
+      "systeme": "kaucja-pl",
+      "pays": "PL",
+      "description": "Verre reutilisable jusqu'a 1,5 L",
+      "materiaux": [
+        "verre"
+      ],
+      "volume_ml": [
+        1,
+        1500
+      ],
+      "usage": "mehrweg"
+    },
+    "pt-volta": {
+      "systeme": "volta",
+      "pays": "PT",
+      "description": "Plastique, metal, moins de 3 L",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": [
+        1,
+        2999
+      ],
+      "usage": "einweg"
+    },
+    "ro-sgr": {
+      "systeme": "returo",
+      "pays": "RO",
+      "description": "Verre, plastique ou metal non reutilisable, logo SGR",
+      "materiaux": [
+        "pet",
+        "canette",
+        "verre"
+      ],
+      "volume_ml": [
+        100,
+        3000
+      ],
+      "usage": "einweg"
+    },
+    "se-pant-1": {
+      "systeme": "returpack",
+      "pays": "SE",
+      "description": "Marque pant 1 kr (ancien marquage)",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "se-pant-2": {
+      "systeme": "returpack",
+      "pays": "SE",
+      "description": "Marque pant 2 kr",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "se-pant-3": {
+      "systeme": "returpack",
+      "pays": "SE",
+      "description": "Marque pant 3 kr",
+      "materiaux": [
+        "pet"
+      ],
+      "volume_ml": null,
+      "usage": "einweg"
+    },
+    "sk-zaloha": {
+      "systeme": "spravca-zaloh",
+      "pays": "SK",
+      "description": "PET ou canette, logo Z",
+      "materiaux": [
+        "pet",
+        "canette"
+      ],
+      "volume_ml": [
+        100,
+        3000
+      ],
+      "usage": "einweg"
+    }
+  },
+  "export": {
+    "columns": {
+      "summary": [
+        {
+          "key": "period",
+          "type": "string",
+          "label": "export.column.period"
+        },
+        {
+          "key": "country",
+          "type": "string",
+          "label": "export.column.country"
+        },
+        {
+          "key": "scheme",
+          "type": "string",
+          "label": "export.column.scheme"
+        },
+        {
+          "key": "rule_id",
+          "type": "string",
+          "label": "export.column.rule_id"
+        },
+        {
+          "key": "rule_version",
+          "type": "integer",
+          "label": "export.column.rule_version"
+        },
+        {
+          "key": "container",
+          "type": "string",
+          "label": "export.column.container"
+        },
+        {
+          "key": "material",
+          "type": "string",
+          "label": "export.column.material"
+        },
+        {
+          "key": "volume_ml",
+          "type": "integer",
+          "label": "export.column.volume_ml"
+        },
+        {
+          "key": "volume_range",
+          "type": "string",
+          "label": "export.column.volume_range"
+        },
+        {
+          "key": "use",
+          "type": "string",
+          "label": "export.column.use"
+        },
+        {
+          "key": "channel",
+          "type": "string",
+          "label": "export.column.channel"
+        },
+        {
+          "key": "units_sold",
+          "type": "integer",
+          "label": "export.column.units_sold"
+        },
+        {
+          "key": "deposit_charged_gross",
+          "type": "decimal",
+          "label": "export.column.deposit_charged_gross"
+        },
+        {
+          "key": "vat_included",
+          "type": "decimal",
+          "label": "export.column.vat_included"
+        },
+        {
+          "key": "vat_rate",
+          "type": "decimal",
+          "label": "export.column.vat_rate"
+        },
+        {
+          "key": "units_refunded_returns",
+          "type": "integer",
+          "label": "export.column.units_refunded_returns"
+        },
+        {
+          "key": "deposit_refunded_returns",
+          "type": "decimal",
+          "label": "export.column.deposit_refunded_returns"
+        },
+        {
+          "key": "empties_taken_back",
+          "type": "integer",
+          "label": "export.column.empties_taken_back"
+        },
+        {
+          "key": "deposit_refunded_empties",
+          "type": "decimal",
+          "label": "export.column.deposit_refunded_empties"
+        },
+        {
+          "key": "balance",
+          "type": "decimal",
+          "label": "export.column.balance"
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "label": "export.column.currency"
+        },
+        {
+          "key": "orders",
+          "type": "integer",
+          "label": "export.column.orders"
+        }
+      ],
+      "detail": [
+        {
+          "key": "order",
+          "type": "string",
+          "label": "export.column.order"
+        },
+        {
+          "key": "date",
+          "type": "date",
+          "label": "export.column.date"
+        },
+        {
+          "key": "shipping_country",
+          "type": "string",
+          "label": "export.column.shipping_country"
+        },
+        {
+          "key": "market",
+          "type": "string",
+          "label": "export.column.market"
+        },
+        {
+          "key": "sku",
+          "type": "string",
+          "label": "export.column.sku"
+        },
+        {
+          "key": "variant_id",
+          "type": "string",
+          "label": "export.column.variant_id"
+        },
+        {
+          "key": "quantity",
+          "type": "integer",
+          "label": "export.column.quantity"
+        },
+        {
+          "key": "container",
+          "type": "string",
+          "label": "export.column.container"
+        },
+        {
+          "key": "containers",
+          "type": "integer",
+          "label": "export.column.containers"
+        },
+        {
+          "key": "unit_amount",
+          "type": "decimal",
+          "label": "export.column.unit_amount"
+        },
+        {
+          "key": "line_deposit",
+          "type": "decimal",
+          "label": "export.column.line_deposit"
+        },
+        {
+          "key": "presentment_currency",
+          "type": "string",
+          "label": "export.column.presentment_currency"
+        },
+        {
+          "key": "conversion_rate",
+          "type": "decimal",
+          "label": "export.column.conversion_rate"
+        },
+        {
+          "key": "rule_id",
+          "type": "string",
+          "label": "export.column.rule_id"
+        },
+        {
+          "key": "rule_version",
+          "type": "integer",
+          "label": "export.column.rule_version"
+        },
+        {
+          "key": "refund_ref",
+          "type": "string",
+          "label": "export.column.refund_ref"
+        }
+      ]
+    },
+    "labels": {
+      "export.column.balance": {
+        "en": "Balance",
+        "de": "Saldo",
+        "nl": "Saldo",
+        "sv": "Saldo",
+        "fr": "Solde"
+      },
+      "export.column.channel": {
+        "en": "Sales channel",
+        "de": "Verkaufskanal",
+        "nl": "Verkoopkanaal",
+        "sv": "Försäljningskanal",
+        "fr": "Canal de vente"
+      },
+      "export.column.container": {
+        "en": "Container",
+        "de": "Behälter",
+        "nl": "Verpakking",
+        "sv": "Förpackning",
+        "fr": "Contenant"
+      },
+      "export.column.containers": {
+        "en": "Containers",
+        "de": "Anzahl Behälter",
+        "nl": "Aantal verpakkingen",
+        "sv": "Antal förpackningar",
+        "fr": "Nombre de contenants"
+      },
+      "export.column.conversion_rate": {
+        "en": "Conversion rate",
+        "de": "Umrechnungskurs",
+        "nl": "Wisselkoers",
+        "sv": "Växelkurs",
+        "fr": "Taux de conversion"
+      },
+      "export.column.country": {
+        "en": "Country",
+        "de": "Land",
+        "nl": "Land",
+        "sv": "Land",
+        "fr": "Pays"
+      },
+      "export.column.currency": {
+        "en": "Currency",
+        "de": "Währung",
+        "nl": "Valuta",
+        "sv": "Valuta",
+        "fr": "Devise"
+      },
+      "export.column.date": {
+        "en": "Date",
+        "de": "Datum",
+        "nl": "Datum",
+        "sv": "Datum",
+        "fr": "Date"
+      },
+      "export.column.deposit_charged_gross": {
+        "en": "Deposit charged (incl. VAT)",
+        "de": "Berechnetes Pfand (brutto)",
+        "nl": "Berekend statiegeld (incl. btw)",
+        "sv": "Debiterad pant (inkl. moms)",
+        "fr": "Consigne facturée TTC"
+      },
+      "export.column.deposit_refunded_empties": {
+        "en": "Deposit refunded (empties)",
+        "de": "Erstattetes Pfand (Leergut)",
+        "nl": "Terugbetaald statiegeld (lege verpakkingen)",
+        "sv": "Återbetald pant (tomma förpackningar)",
+        "fr": "Consigne remboursée (vides)"
+      },
+      "export.column.deposit_refunded_returns": {
+        "en": "Deposit refunded (returns)",
+        "de": "Erstattetes Pfand (Retouren)",
+        "nl": "Terugbetaald statiegeld (retouren)",
+        "sv": "Återbetald pant (returer)",
+        "fr": "Consigne remboursée (retours)"
+      },
+      "export.column.empties_taken_back": {
+        "en": "Empties taken back",
+        "de": "Zurückgenommenes Leergut",
+        "nl": "Ingenomen lege verpakkingen",
+        "sv": "Återtagna tomma förpackningar",
+        "fr": "Vides repris"
+      },
+      "export.column.line_deposit": {
+        "en": "Line deposit",
+        "de": "Pfand der Position",
+        "nl": "Statiegeld van de regel",
+        "sv": "Pant för raden",
+        "fr": "Consigne de la ligne"
+      },
+      "export.column.market": {
+        "en": "Market",
+        "de": "Markt",
+        "nl": "Markt",
+        "sv": "Marknad",
+        "fr": "Marché"
+      },
+      "export.column.material": {
+        "en": "Material",
+        "de": "Material",
+        "nl": "Materiaal",
+        "sv": "Material",
+        "fr": "Matériau"
+      },
+      "export.column.order": {
+        "en": "Order",
+        "de": "Bestellung",
+        "nl": "Bestelling",
+        "sv": "Beställning",
+        "fr": "Commande"
+      },
+      "export.column.orders": {
+        "en": "Orders",
+        "de": "Bestellungen",
+        "nl": "Bestellingen",
+        "sv": "Beställningar",
+        "fr": "Commandes"
+      },
+      "export.column.period": {
+        "en": "Period",
+        "de": "Zeitraum",
+        "nl": "Periode",
+        "sv": "Period",
+        "fr": "Période"
+      },
+      "export.column.presentment_currency": {
+        "en": "Customer currency",
+        "de": "Kundenwährung",
+        "nl": "Valuta van de klant",
+        "sv": "Kundens valuta",
+        "fr": "Devise du client"
+      },
+      "export.column.quantity": {
+        "en": "Quantity",
+        "de": "Menge",
+        "nl": "Aantal",
+        "sv": "Antal",
+        "fr": "Quantité"
+      },
+      "export.column.refund_ref": {
+        "en": "Refund reference",
+        "de": "Erstattungsreferenz",
+        "nl": "Terugbetalingsreferentie",
+        "sv": "Återbetalningsreferens",
+        "fr": "Référence du remboursement"
+      },
+      "export.column.rule_id": {
+        "en": "Rule",
+        "de": "Regel",
+        "nl": "Regel",
+        "sv": "Regel",
+        "fr": "Règle"
+      },
+      "export.column.rule_version": {
+        "en": "Rule version",
+        "de": "Regelversion",
+        "nl": "Regelversie",
+        "sv": "Regelversion",
+        "fr": "Version de la règle"
+      },
+      "export.column.scheme": {
+        "en": "Deposit scheme",
+        "de": "Pfandsystem",
+        "nl": "Statiegeldsysteem",
+        "sv": "Pantsystem",
+        "fr": "Système de consigne"
+      },
+      "export.column.shipping_country": {
+        "en": "Shipping country",
+        "de": "Lieferland",
+        "nl": "Leveringsland",
+        "sv": "Leveransland",
+        "fr": "Pays de livraison"
+      },
+      "export.column.sku": {
+        "en": "SKU",
+        "de": "SKU",
+        "nl": "SKU",
+        "sv": "SKU",
+        "fr": "SKU"
+      },
+      "export.column.unit_amount": {
+        "en": "Deposit per container",
+        "de": "Pfand je Behälter",
+        "nl": "Statiegeld per verpakking",
+        "sv": "Pant per förpackning",
+        "fr": "Consigne par contenant"
+      },
+      "export.column.units_refunded_returns": {
+        "en": "Containers refunded (returns)",
+        "de": "Erstattete Behälter (Retouren)",
+        "nl": "Terugbetaalde verpakkingen (retouren)",
+        "sv": "Återbetalade förpackningar (returer)",
+        "fr": "Contenants remboursés (retours)"
+      },
+      "export.column.units_sold": {
+        "en": "Containers sold",
+        "de": "Verkaufte Behälter",
+        "nl": "Verkochte verpakkingen",
+        "sv": "Sålda förpackningar",
+        "fr": "Contenants vendus"
+      },
+      "export.column.use": {
+        "en": "Single-use or reusable",
+        "de": "Einweg oder Mehrweg",
+        "nl": "Eenmalig of herbruikbaar",
+        "sv": "Engångs eller återanvändbar",
+        "fr": "Usage unique ou réutilisable"
+      },
+      "export.column.variant_id": {
+        "en": "Variant ID",
+        "de": "Varianten-ID",
+        "nl": "Variant-ID",
+        "sv": "Variant-ID",
+        "fr": "ID de variante"
+      },
+      "export.column.vat_included": {
+        "en": "VAT included",
+        "de": "Enthaltene USt.",
+        "nl": "Inbegrepen btw",
+        "sv": "Moms som ingår",
+        "fr": "TVA incluse"
+      },
+      "export.column.vat_rate": {
+        "en": "VAT rate",
+        "de": "USt.-Satz",
+        "nl": "Btw-tarief",
+        "sv": "Momssats",
+        "fr": "Taux de TVA"
+      },
+      "export.column.volume_ml": {
+        "en": "Volume (ml)",
+        "de": "Volumen (ml)",
+        "nl": "Inhoud (ml)",
+        "sv": "Volym (ml)",
+        "fr": "Volume (ml)"
+      },
+      "export.column.volume_range": {
+        "en": "Volume range (ml)",
+        "de": "Volumenbereich (ml)",
+        "nl": "Volumebereik (ml)",
+        "sv": "Volymintervall (ml)",
+        "fr": "Tranche de volume (ml)"
+      }
+    }
+  },
+  "hash": "4211a5c920114983c94483f170cadf0d6834831dd0627adcf79362ceb558d5ba"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "hollaby-dev/leergo-woocommerce-deposit",
+  "description": "The legal deposit on cans and bottles in the cart, checkout, orders and e-mails, with each country's official amount and VAT.",
+  "type": "wordpress-plugin",
+  "keywords": [
+    "pfand",
+    "bottle deposit",
+    "deposit return scheme",
+    "statiegeld",
+    "woocommerce",
+    "wordpress"
+  ],
+  "homepage": "https://hollaby.com/leergo/",
+  "license": "GPL-2.0-or-later",
+  "authors": [
+    {
+      "name": "Hollaby",
+      "homepage": "https://hollaby.com/",
+      "email": "leergo@hollaby.com"
+    }
+  ],
+  "support": {
+    "email": "leergo@hollaby.com",
+    "docs": "https://hollaby.com/leergo/",
+    "source": "https://github.com/hollaby-dev/leergo-woocommerce-deposit"
+  },
+  "require": {
+    "php": ">=7.4",
+    "composer/installers": "^1.0 || ^2.0"
+  }
+}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Leergo: Pfand & Bottle Deposit for WooCommerce
  * Plugin URI: https://hollaby.com/leergo/
- * Description: Adds the legal deposit on drinks containers to the cart, the order, the e-mails and a monthly export, with the amounts of each country kept up to date.
+ * Description: Adds the legal deposit on drinks containers to the cart, the order and the e-mails, with the amounts of each country kept up to date.
  * Version: 0.1.0
  * Requires at least: 7.0
  * Requires PHP: 7.4
